@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import axios from 'axios';
 import PageTitle from '../components/PageTitle';
+import SubjectPicker from '../components/SubjectPicker';
 
 const AdminDashboard = () => {
   const { user } = useAuth();
@@ -223,11 +224,48 @@ const AdminDashboard = () => {
     } else if (track === 'data') {
       setNewCert(prev => ({
         ...prev,
-        courseTitle: 'Data Analysis (Excel & Power BI)',
-        skills: 'Advanced Excel, Microsoft Power BI, Power Query, DAX Formulas, Data Visualization',
+        courseTitle: 'Data Analysis',
+        skills: 'Excel, Power BI',
         grade: '',
         instructor: 'Abdirahman Mohamed Ibrahim'
       }));
+    } else if (track === 'data-full') {
+      setNewCert(prev => ({
+        ...prev,
+        courseTitle: 'Data Analysis',
+        skills: 'Excel, Power BI, SQL, R, Python',
+        grade: '',
+        instructor: 'Abdirahman Mohamed Ibrahim'
+      }));
+    }
+  };
+
+  // Edit subjects of an already-issued certificate
+  const [editSubjectsCert, setEditSubjectsCert] = useState(null);
+  const [editSubjectsValue, setEditSubjectsValue] = useState('');
+  const [savingSubjects, setSavingSubjects] = useState(false);
+
+  const openEditSubjects = (cert) => {
+    setEditSubjectsCert(cert);
+    setEditSubjectsValue(Array.isArray(cert.skills) ? cert.skills.join(', ') : (cert.skills || ''));
+  };
+
+  const handleSaveSubjects = async () => {
+    if (!editSubjectsCert) return;
+    setSavingSubjects(true);
+    try {
+      const skills = editSubjectsValue.split(',').map(s => s.trim()).filter(Boolean);
+      const res = await axios.put(`/certificates/${editSubjectsCert._id}`, { skills });
+      const updated = res.data?.certificate;
+      setCertificates(prev => (Array.isArray(prev) ? prev.map(c => (c._id === editSubjectsCert._id ? { ...c, ...(updated || { skills }) } : c)) : []));
+      setEditSubjectsCert(null);
+      setToast('Certificate subjects updated');
+      setTimeout(() => setToast(''), 3000);
+    } catch (error) {
+      setToast(error.response?.data?.message || 'Failed to update subjects');
+      setTimeout(() => setToast(''), 3000);
+    } finally {
+      setSavingSubjects(false);
     }
   };
 
@@ -2482,6 +2520,12 @@ const AdminDashboard = () => {
                                     View Live
                                   </Link>
                                   <button
+                                    onClick={() => openEditSubjects(cert)}
+                                    className="text-blue-700 hover:text-blue-900 font-bold cursor-pointer"
+                                  >
+                                    Subjects
+                                  </button>
+                                  <button
                                     onClick={() => handleDeleteCertificate(cert._id)}
                                     className="text-red-600 hover:text-red-800 font-bold cursor-pointer"
                                   >
@@ -2495,6 +2539,46 @@ const AdminDashboard = () => {
                     </table>
                   </div>
                 </div>
+
+                {/* Edit Certificate Subjects Modal */}
+                {editSubjectsCert && (
+                  <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+                    <div className="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto border border-slate-200 text-sm">
+                      <div className="flex items-start justify-between pb-4 mb-4 border-b border-slate-100">
+                        <div>
+                          <h3 className="text-xl font-bold text-slate-900">Edit Subjects</h3>
+                          <p className="text-xs text-slate-500 mt-0.5">
+                            {editSubjectsCert.studentName} · {editSubjectsCert.courseTitle} · <span className="font-mono">{editSubjectsCert.certificateId}</span>
+                          </p>
+                        </div>
+                        <button
+                          onClick={() => setEditSubjectsCert(null)}
+                          className="text-slate-400 hover:text-slate-600 text-lg font-bold p-1 cursor-pointer"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                      <SubjectPicker value={editSubjectsValue} onChange={setEditSubjectsValue} />
+                      <div className="flex items-center justify-end gap-3 pt-4 mt-4 border-t border-slate-100">
+                        <button
+                          type="button"
+                          onClick={() => setEditSubjectsCert(null)}
+                          className="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-50 cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleSaveSubjects}
+                          disabled={savingSubjects}
+                          className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition shadow-md disabled:opacity-50 cursor-pointer"
+                        >
+                          {savingSubjects ? 'Saving...' : 'Save Subjects'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 {/* Issue Certificate Modal */}
                 {showIssueCertModal && (
@@ -2529,7 +2613,14 @@ const AdminDashboard = () => {
                             onClick={() => handleQuickPreset('data')}
                             className="text-xs px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold border border-blue-200 transition cursor-pointer"
                           >
-                            ⚡ Data Analyst Track
+                            ⚡ Data Analyst (Excel, Power BI)
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleQuickPreset('data-full')}
+                            className="text-xs px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold border border-blue-200 transition cursor-pointer"
+                          >
+                            ⚡ Data Analyst (Excel, Power BI, SQL, R, Python)
                           </button>
                         </div>
                       </div>
@@ -2679,16 +2770,11 @@ const AdminDashboard = () => {
                           />
                         </div>
 
-                        <div>
-                          <label className="block font-bold text-slate-800 mb-1">Key Skills (Comma separated)</label>
-                          <input
-                            type="text"
-                            value={newCert.skills}
-                            onChange={(e) => setNewCert({ ...newCert, skills: e.target.value })}
-                            placeholder="React.js, Node.js, Express, MongoDB, Tailwind CSS"
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none"
-                          />
-                        </div>
+                        <SubjectPicker
+                          label="Subjects Taken (shown on certificate)"
+                          value={newCert.skills}
+                          onChange={(skills) => setNewCert({ ...newCert, skills })}
+                        />
 
                         <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
                           <button

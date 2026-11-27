@@ -462,7 +462,7 @@ const VerifyCertificate = () => {
               {/* Skills Badges */}
               <div className="pt-5">
                 <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-3">
-                  Skills
+                  Subjects Covered
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {(Array.isArray(result.skills) && result.skills.length > 0

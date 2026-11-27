@@ -217,7 +217,7 @@ export const createCertificate = async (req, res) => {
       completionDate: completionDate || new Date(),
       grade: grade || 'Distinction (98%)',
       instructor: instructor || 'Eng. Mucawiye & IftiinHub Academic Team',
-      skills: Array.isArray(skills) ? skills : (skills ? skills.split(',').map(s => s.trim()) : ['HTML5 & CSS3', 'JavaScript ES6+', 'React.js', 'Node.js', 'MongoDB']),
+      skills: Array.isArray(skills) ? skills : (skills ? skills.split(',').map(s => s.trim()).filter(Boolean) : ['HTML5 & CSS3', 'JavaScript ES6+', 'React.js', 'Node.js', 'MongoDB']),
       completionText: completionText || 'who has successfully completed the diploma requirements',
       status: status || 'valid'
     });
@@ -286,7 +286,7 @@ export const assignCompletedAndGenerateCertificate = async (req, res) => {
       completionDate: new Date(),
       grade: grade || 'Distinction (98%)',
       instructor: instructor || 'Eng. Mucawiye & IftiinHub Academic Team',
-      skills: Array.isArray(skills) ? skills : (skills ? skills.split(',').map(s => s.trim()) : ['HTML5 & CSS3', 'Tailwind CSS', 'JavaScript ES6+', 'React.js', 'Node.js & Express', 'MongoDB']),
+      skills: Array.isArray(skills) ? skills : (skills ? skills.split(',').map(s => s.trim()).filter(Boolean) : ['HTML5 & CSS3', 'Tailwind CSS', 'JavaScript ES6+', 'React.js', 'Node.js & Express', 'MongoDB']),
       completionText: completionText || 'who has successfully completed the diploma requirements',
       status: 'valid'
     });
@@ -315,8 +315,10 @@ export const updateCertificate = async (req, res) => {
       updateData.certificateId = updateData.certificateId.trim().toUpperCase();
     }
 
-    if (updateData.skills && typeof updateData.skills === 'string') {
-      updateData.skills = updateData.skills.split(',').map(s => s.trim());
+    if (typeof updateData.skills === 'string') {
+      updateData.skills = updateData.skills.split(',').map(s => s.trim()).filter(Boolean);
+    } else if (Array.isArray(updateData.skills)) {
+      updateData.skills = updateData.skills.map(s => String(s).trim()).filter(Boolean);
     }
 
     const updated = await Certificate.findByIdAndUpdate(id, updateData, { new: true, runValidators: true });

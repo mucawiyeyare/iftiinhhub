@@ -43,7 +43,7 @@ export const downloadCertificateAsPDF = async (
       quality: 0.95,
       pixelRatio: 2,
       cacheBust: false,
-      backgroundColor: "#0d1117",
+      backgroundColor: "#ffffff",
       skipFonts: true,
       filter: (node) => {
         return !node.classList || !node.classList.contains("no-print");
@@ -95,7 +95,7 @@ export const downloadCertificateAsImage = async (
       quality: 0.95,
       pixelRatio: 2,
       cacheBust: false,
-      backgroundColor: "#0d1117",
+      backgroundColor: "#ffffff",
       skipFonts: true,
       filter: (node) => {
         return !node.classList || !node.classList.contains("no-print");
