@@ -91,16 +91,16 @@ const StudentRegister = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-4 py-12">
+    <div className="min-h-[calc(100vh-4rem)] bg-white flex items-center justify-center p-4 py-8">
       <PageTitle title="Student Registration – IftiinHub" />
 
       {/* ── Outer card (Clean White with Golden Border) ── */}
-      <div className="w-full max-w-2xl bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
-        <main className="px-6 py-10 sm:px-10 lg:px-12">
+      <div className="w-full max-w-xl bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+        <main className="px-6 py-7 sm:px-9">
           {/* Header */}
-          <div className="mb-8 text-center sm:text-left">
+          <div className="mb-6 text-center sm:text-left">
             <span className="badge-brand-gold mb-2">Join IftiinHub Community</span>
-            <h1 className="text-3xl font-black text-slate-950 mb-2">Create Student Account</h1>
+            <h1 className="text-2xl font-black text-slate-950 mb-1">Create Student Account</h1>
             <p className="text-slate-600 text-sm">Enroll in online courses and live Zoom technical training programs</p>
           </div>
 

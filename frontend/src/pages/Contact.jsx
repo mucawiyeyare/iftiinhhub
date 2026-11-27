@@ -60,23 +60,23 @@ const Contact = () => {
       <PageTitle title="Contact & Consultation - IFTIINHUB" />
 
       {/* ── Header Banner (Pure White with Light Gold Accent) ── */}
-      <section className="py-12 sm:py-16 bg-gradient-to-b from-amber-500/10 via-white to-white border-b border-slate-200">
+      <section className="py-8 sm:py-12 bg-gradient-to-b from-amber-500/10 via-white to-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-xs sm:text-sm font-bold uppercase tracking-wider mb-4 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3 shadow-sm">
             <span>📩</span> Get In Touch
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-black text-slate-950 tracking-tight">
             Contact &amp; <span className="text-amber-500">ICT Consultation</span>
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-xl mx-auto">
+          <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-xl mx-auto">
             Have questions regarding our live Zoom training programs or need a custom enterprise software system? Send us a message or chat with us on WhatsApp.
           </p>
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* Contact Info Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-8">
           <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center text-2xl shrink-0">
               ✉️
@@ -116,8 +116,8 @@ const Contact = () => {
         </div>
 
         {/* Message Form Card */}
-        <div className="bg-white rounded-3xl shadow-lg border border-slate-200 p-8 sm:p-12 max-w-3xl mx-auto">
-          <div className="mb-8">
+        <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8 max-w-3xl mx-auto">
+          <div className="mb-6">
             <h2 className="text-2xl font-black text-slate-950 mb-2">
               {isEnrollmentRequest ? 'Program Enrollment / Consultation Form' : 'Send Us a Direct Message'}
             </h2>

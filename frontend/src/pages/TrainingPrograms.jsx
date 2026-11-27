@@ -84,23 +84,23 @@ const TrainingPrograms = () => {
       <PageTitle title="Live Online Training Programs - IFTIINHUB" />
 
       {/* ── Top Header (Clean White Design) ── */}
-      <section className="py-12 sm:py-16 bg-gradient-to-b from-amber-500/10 via-white to-white border-b border-slate-200">
+      <section className="py-8 sm:py-12 bg-gradient-to-b from-amber-500/10 via-white to-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-xs sm:text-sm font-bold uppercase tracking-wider mb-4 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3 shadow-xs">
             <span>🎥</span> Live Interactive Online Classes via Zoom
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl font-black text-slate-950 tracking-tight leading-tight">
             IftiinHub <span className="text-amber-500">Training Programs</span>
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Gain high-income software engineering and data analytics skills through live Zoom classes with senior instructors, live coding, and real portfolio projects.
           </p>
         </div>
       </section>
 
       {/* ── Program Cards (Software Academy Style) ── */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <section className="py-10 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           {(courses.length > 0 ? courses : academyPrograms).map((p, idx) => {
             const isDbCourse = !p.id && p._id;
             const courseId = isDbCourse ? p._id : p.id;
@@ -133,20 +133,20 @@ const TrainingPrograms = () => {
               >
                 <div>
                   {/* Full-bleed cover image */}
-                  <div className="bg-slate-900 relative h-60 sm:h-72 overflow-hidden">
+                  <div className="bg-slate-900 relative h-48 sm:h-56 overflow-hidden">
                     <img
                       src={image}
                       alt={title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       onError={(e) => { e.target.src = fullstackImg; }}
                     />
-                    <div className="absolute top-4 right-4 bg-amber-500 text-slate-950 font-black text-xs px-3.5 py-1 rounded-full shadow-md">
+                    <div className="absolute top-3.5 right-3.5 bg-amber-500 text-slate-950 font-black text-xs px-3 py-1 rounded-full shadow-md">
                       {badge}
                     </div>
                   </div>
 
                   {/* Body Content */}
-                  <div className="p-6 sm:p-8">
+                  <div className="p-5 sm:p-6">
                     <h2 className="text-lg sm:text-xl font-extrabold text-slate-950 leading-snug mb-2 group-hover:text-amber-600 transition-colors">
                       {title}
                     </h2>

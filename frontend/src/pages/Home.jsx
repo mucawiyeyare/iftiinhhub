@@ -84,56 +84,56 @@ const Home = () => {
       {/* ═════════════════════════════════════════════════════════════════════
           HERO SECTION (Clean White with Golden Yellow Accents)
       ═════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-amber-500/10 via-white to-white border-b border-slate-200">
+      <section className="relative overflow-hidden py-10 sm:py-12 lg:py-14 bg-gradient-to-b from-amber-500/10 via-white to-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="max-w-4xl mx-auto">
             {/* Pill */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-xs sm:text-sm font-bold uppercase tracking-wider mb-6 shadow-xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
               <span>🎥</span> Live Interactive Online Classes via Zoom
             </div>
 
             {/* Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight">
               Live Online Tech Training &amp; <span className="text-amber-500">Enterprise ICT Systems</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="mt-6 text-base sm:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">
+            <p className="mt-4 text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto">
               IftiinHub is a premier technology platform. We provide live interactive Zoom bootcamps in <strong className="text-slate-900">Full-Stack Web Development</strong> and <strong className="text-slate-900">Data Analysis (Excel &amp; Power BI)</strong>, and engineer custom enterprise software management systems for institutions.
             </p>
 
             {/* Actions */}
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a
                 href="#training-section"
-                className="btn-brand-primary text-sm sm:text-base px-8 py-3.5"
+                className="btn-brand-primary text-sm sm:text-base px-6 py-3"
               >
                 🚀 Explore Live Zoom Programs
               </a>
               <a
                 href="#our-customers"
-                className="btn-brand-dark text-sm sm:text-base px-8 py-3.5"
+                className="btn-brand-dark text-sm sm:text-base px-6 py-3"
               >
                 🏢 View Our Customers
               </a>
             </div>
 
             {/* Key stats ticker */}
-            <div className="mt-12 pt-8 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                <div className="text-xl sm:text-2xl font-black text-amber-500">Live Zoom</div>
+            <div className="mt-8 pt-6 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+                <div className="text-lg sm:text-xl font-black text-amber-500">Live Zoom</div>
                 <div className="text-xs font-semibold text-slate-600 mt-0.5">Interactive Classes</div>
               </div>
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                <div className="text-xl sm:text-2xl font-black text-slate-900">100% Practical</div>
+              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+                <div className="text-lg sm:text-xl font-black text-slate-900">100% Practical</div>
                 <div className="text-xs font-semibold text-slate-600 mt-0.5">Real-World Projects</div>
               </div>
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                <div className="text-xl sm:text-2xl font-black text-amber-500">Somali &amp; Eng</div>
+              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+                <div className="text-lg sm:text-xl font-black text-amber-500">Somali &amp; Eng</div>
                 <div className="text-xs font-semibold text-slate-600 mt-0.5">Bilingual Instruction</div>
               </div>
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                <div className="text-xl sm:text-2xl font-black text-slate-900">Enterprise</div>
+              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+                <div className="text-lg sm:text-xl font-black text-slate-900">Enterprise</div>
                 <div className="text-xs font-semibold text-slate-600 mt-0.5">Real Systems Deployed</div>
               </div>
             </div>
@@ -144,19 +144,19 @@ const Home = () => {
       {/* ═════════════════════════════════════════════════════════════════════
           TRAINING PROGRAMS SECTION (Software Academy Cards with Real Images)
       ═════════════════════════════════════════════════════════════════════ */}
-      <section id="training-section" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
+      <section id="training-section" className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-8 sm:mb-10">
           <span className="badge-brand-gold mb-2">Live Zoom Bootcamps</span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight">
             Our Featured Training Programs
           </h2>
-          <p className="mt-3 text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+          <p className="mt-2.5 text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
             Live interactive classes on Zoom with screen-sharing, coding walkthroughs, and direct instructor mentorship.
           </p>
         </div>
 
         {/* Dynamic / Featured Academy Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
+        <div className={`grid grid-cols-1 md:grid-cols-2 ${(courses.length > 0 ? courses : programs).length >= 3 ? 'lg:grid-cols-3' : ''} gap-6 sm:gap-8`}>
           {(courses.length > 0 ? courses : programs).map((p, idx) => {
             const isDbCourse = !p.id && p._id;
             const courseId = isDbCourse ? p._id : p.id;
@@ -177,7 +177,7 @@ const Home = () => {
               >
                 <div>
                   {/* Cover image */}
-                  <div className="bg-slate-900 relative h-52 sm:h-60 overflow-hidden">
+                  <div className="bg-slate-900 relative h-44 sm:h-52 overflow-hidden">
                     <img
                       src={image}
                       alt={title}
@@ -235,7 +235,7 @@ const Home = () => {
       {/* ═════════════════════════════════════════════════════════════════════
           OUR CUSTOMERS SECTION (System Color Accents, No Blue)
       ═════════════════════════════════════════════════════════════════════ */}
-      <section id="our-customers" className="py-16 sm:py-24 bg-gradient-to-b from-slate-50/80 via-white to-slate-50/60 border-y border-slate-200 relative overflow-hidden">
+      <section id="our-customers" className="py-12 sm:py-16 bg-gradient-to-b from-slate-50/80 via-white to-slate-50/60 border-y border-slate-200 relative overflow-hidden">
         
         {/* Subtle Background Pattern */}
         <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-20 pointer-events-none"></div>
@@ -243,8 +243,8 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
           {/* Header (IftiinHub Brand Gold/Amber Style) */}
-          <div className="text-center sm:text-left mb-12">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight flex items-baseline justify-center sm:justify-start gap-2.5">
+          <div className="text-center sm:text-left mb-8 sm:mb-10">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight flex items-baseline justify-center sm:justify-start gap-2.5">
               <span>Our</span>
               <span className="text-amber-500 relative inline-block">
                 Customer
@@ -264,14 +264,14 @@ const Home = () => {
                 </svg>
               </span>
             </h2>
-            <p className="mt-5 text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
+            <p className="mt-4 text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
               Our customers are our top priority we are dedicated to providing tailored solutions and exceptional services
             </p>
           </div>
 
           {/* ── CUSTOMER / PROJECT CARDS (TOP IMAGE, NAME, DESCRIPTION, LINK) ── */}
           {dbProjects.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 mb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-10">
               {dbProjects.map((p) => ({
                 id: p._id,
                 name: p.name,
@@ -284,10 +284,10 @@ const Home = () => {
               })).map((proj) => (
               <div
                 key={proj.id}
-                className="bg-white rounded-3xl border border-slate-200 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col justify-between group"
+                className="bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col justify-between group"
               >
                 {/* 1. TOP DISPLAY IMAGE */}
-                <div className="w-full h-48 sm:h-56 bg-slate-900 overflow-hidden relative border-b border-slate-100 flex items-center justify-center p-4">
+                <div className="w-full h-40 sm:h-48 bg-slate-900 overflow-hidden relative border-b border-slate-100 flex items-center justify-center p-4">
                   <img
                     src={proj.image || proj.logo}
                     alt={proj.name}
@@ -297,26 +297,26 @@ const Home = () => {
                     }}
                   />
                   {/* Floating Icon Box */}
-                  <div className="absolute -bottom-5 left-6 w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-md flex items-center justify-center text-amber-500 text-xl font-black">
+                  <div className="absolute -bottom-5 left-5 w-11 h-11 rounded-2xl bg-white border border-slate-200 shadow-md flex items-center justify-center text-amber-500 text-lg font-black">
                     🌐
                   </div>
                 </div>
 
                 {/* 2. PROJECT NAME & 3. DESCRIPTION */}
-                <div className="p-6 sm:p-8 pt-8 flex-1 flex flex-col justify-between">
+                <div className="p-5 sm:p-6 pt-7 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight mb-3 group-hover:text-amber-600 transition-colors">
+                    <h3 className="text-lg sm:text-xl font-black text-slate-950 tracking-tight mb-2 group-hover:text-amber-600 transition-colors">
                       {proj.name}
                     </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                    <p className="text-slate-600 text-sm leading-relaxed mb-4">
                       {proj.description}
                     </p>
 
                     {/* Technology Badges */}
                     {proj.technologies && proj.technologies.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mb-6">
+                      <div className="flex flex-wrap gap-1.5 mb-4">
                         {proj.technologies.map((tech, idx) => (
-                          <span key={idx} className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-bold text-[11px] uppercase tracking-wider">
+                          <span key={idx} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-bold text-[11px] uppercase tracking-wider">
                             ⚡ {tech}
                           </span>
                         ))}
@@ -325,13 +325,13 @@ const Home = () => {
                   </div>
 
                   {/* 4. PROJECT LINK BUTTONS */}
-                  <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                  <div className="pt-3.5 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
                     {proj.url && proj.url !== '#' && (
                       <a
                         href={proj.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm inline-flex items-center gap-2 shadow-sm transition-all transform hover:-translate-y-0.5"
+                        className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm inline-flex items-center gap-2 shadow-sm transition-all transform hover:-translate-y-0.5"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -344,7 +344,7 @@ const Home = () => {
                         href={proj.githubLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm inline-flex items-center gap-2 border border-slate-200 transition-all transform hover:-translate-y-0.5"
+                        className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm inline-flex items-center gap-2 border border-slate-200 transition-all transform hover:-translate-y-0.5"
                       >
                         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                           <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -360,15 +360,15 @@ const Home = () => {
           )}
 
           {/* Consultation Banner */}
-          <div className="bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 rounded-3xl p-8 sm:p-12 text-slate-950 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+          <div className="bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 rounded-2xl p-6 sm:p-8 text-slate-950 flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
             <div>
               <span className="inline-block px-3 py-1 rounded-full bg-black/10 text-slate-950 text-xs font-black uppercase tracking-wider mb-2">
                 Enterprise Custom Engineering
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black mb-2">
+              <h3 className="text-xl sm:text-2xl font-black mb-1.5">
                 Need a Custom ICT Software System for Your Organization?
               </h3>
-              <p className="text-slate-950/90 font-medium text-sm sm:text-base max-w-xl">
+              <p className="text-slate-950/90 font-medium text-sm max-w-xl">
                 We engineer scalable hospital software, school and university portals, blood bank ERPs, and cloud database solutions. Let's build your system today.
               </p>
             </div>
@@ -377,13 +377,13 @@ const Home = () => {
                 href="https://wa.me/616408886?text=Salaan!%20Waxaan%20doonayaa%20in%20aan%20wada%20hadalno%20ku%20saabsan%20dhismaha%20nidaam%20ICT."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-xl bg-slate-950 text-white font-bold text-sm hover:bg-zinc-800 transition-all shadow-md inline-flex items-center gap-2"
+                className="px-5 py-3 rounded-xl bg-slate-950 text-white font-bold text-sm hover:bg-zinc-800 transition-all shadow-md inline-flex items-center gap-2"
               >
                 💬 WhatsApp Consultation
               </a>
               <Link
                 to="/contact"
-                className="px-6 py-3.5 rounded-xl bg-white/50 backdrop-blur-sm border border-slate-950/20 text-slate-950 font-bold text-sm hover:bg-white/70 transition-all"
+                className="px-5 py-3 rounded-xl bg-white/50 backdrop-blur-sm border border-slate-950/20 text-slate-950 font-bold text-sm hover:bg-white/70 transition-all"
               >
                 ✉️ Contact Engineering Team
               </Link>
@@ -396,21 +396,21 @@ const Home = () => {
       {/* ═════════════════════════════════════════════════════════════════════
           TESTIMONIALS
       ═════════════════════════════════════════════════════════════════════ */}
-      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
+      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-8 sm:mb-10">
           <span className="badge-brand-gold mb-2">Success Stories</span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight">
             What Our Students &amp; Clients Say
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((t, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between"
+              className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between"
             >
-              <p className="text-sm text-slate-600 italic leading-relaxed mb-6">
+              <p className="text-sm text-slate-600 italic leading-relaxed mb-5">
                 "{t.content}"
               </p>
               <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
@@ -430,23 +430,23 @@ const Home = () => {
       {/* ═════════════════════════════════════════════════════════════════════
           BOTTOM CALL TO ACTION
       ═════════════════════════════════════════════ */}
-      <section className="py-16 sm:py-20 bg-slate-950 text-white text-center">
+      <section className="py-12 sm:py-14 bg-slate-950 text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-4xl font-black tracking-tight mb-4">
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-3">
             Join the Next Live Zoom Cohort Today
           </h2>
-          <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8">
+          <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-6">
             Live interactive Zoom sessions, hands-on portfolio projects, Somali instruction, and verified certificates.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/student-register" className="btn-brand-primary text-sm sm:text-base px-8 py-3.5">
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link to="/student-register" className="btn-brand-primary text-sm sm:text-base px-6 py-3">
               📝 Create Student Account
             </Link>
             <a
               href="https://wa.me/616408886?text=Salaan!%20Waxaan%20doonayaa%20in%20aan%20bilaabo%20waxbarashada%20Live%20Zoom%20ee%20IftiinHub."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 rounded-xl border border-zinc-700 bg-zinc-900 text-white font-bold text-sm hover:border-amber-500 hover:text-amber-400 transition-all inline-flex items-center gap-2"
+              className="px-6 py-3 rounded-xl border border-zinc-700 bg-zinc-900 text-white font-bold text-sm hover:border-amber-500 hover:text-amber-400 transition-all inline-flex items-center gap-2"
             >
               💬 WhatsApp Us Directly
             </a>

@@ -64,17 +64,17 @@ const Courses = () => {
 
       {/* Header */}
       <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-amber-950 text-white shadow-lg border-b border-amber-500/30">
-        <div className="max-w-7xl mx-auto py-10 sm:py-14 px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black mb-3 tracking-tight">
+        <div className="max-w-7xl mx-auto py-8 sm:py-10 px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black mb-2 tracking-tight">
             🎓 <span className="text-amber-400">IftiinHub</span> Academy Courses
           </h1>
-          <p className="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto px-2">
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto px-2">
             Discover and explore our intensive training programs and tech bootcamps.
           </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
         {/* Search */}
         <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-8 flex gap-3 items-center max-w-xl mx-auto">
           <svg className="w-5 h-5 text-slate-400 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -119,7 +119,7 @@ const Courses = () => {
                 className="bg-white rounded-2xl border border-slate-200/80 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group"
               >
                 <Link to={`/courses/${course._id}`} className="block relative">
-                  <div className="w-full bg-slate-900 flex items-center justify-center overflow-hidden h-52 relative">
+                  <div className="w-full bg-slate-900 flex items-center justify-center overflow-hidden h-44 relative">
                     <img
                       src={course.imageUrl || 'https://via.placeholder.com/400x225'}
                       alt={course.name}

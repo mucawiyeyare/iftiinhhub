@@ -111,9 +111,9 @@ const Navbar = () => {
           position: relative;
           color: #1e293b;
           font-weight: 600;
-          font-size: 0.92rem;
-          padding: 8px 16px;
-          border-radius: 10px;
+          font-size: 0.875rem;
+          padding: 6px 12px;
+          border-radius: 9px;
           transition: all 0.2s;
           text-decoration: none;
           display: inline-flex;
@@ -123,7 +123,7 @@ const Navbar = () => {
         .nav-link::after {
           content: '';
           position: absolute;
-          bottom: 2px; left: 16px;
+          bottom: 2px; left: 12px;
           width: 0; height: 2px;
           background: #f59e0b;
           border-radius: 2px;
@@ -133,13 +133,13 @@ const Navbar = () => {
           color: #d97706;
           background: #fffbeb;
         }
-        .nav-link:hover::after { width: calc(100% - 32px); }
+        .nav-link:hover::after { width: calc(100% - 24px); }
         .nav-link.active {
           color: #b45309;
           background: #fef3c7;
           font-weight: 700;
         }
-        .nav-link.active::after { width: calc(100% - 32px); }
+        .nav-link.active::after { width: calc(100% - 24px); }
 
         /* ═══════════════════════════════════════════
            AUTH BUTTONS
@@ -147,9 +147,9 @@ const Navbar = () => {
         .btn-navbar-signin {
           color: #1e293b;
           font-weight: 700;
-          font-size: 0.875rem;
-          padding: 8px 18px;
-          border-radius: 10px;
+          font-size: 0.84rem;
+          padding: 6px 14px;
+          border-radius: 9px;
           border: 1.5px solid #cbd5e1;
           background: #ffffff;
           transition: all 0.2s ease;
@@ -168,9 +168,9 @@ const Navbar = () => {
           background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
           color: #09090b !important;
           font-weight: 800;
-          font-size: 0.875rem;
-          padding: 8px 20px;
-          border-radius: 10px;
+          font-size: 0.84rem;
+          padding: 6px 16px;
+          border-radius: 9px;
           border: none;
           box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
           transition: all 0.2s ease;
@@ -192,17 +192,18 @@ const Navbar = () => {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          padding: 5px 14px 5px 8px;
+          padding: 4px 12px 4px 6px;
           background: #fef3c7;
           border: 1px solid #fde68a;
           border-radius: 9999px;
-          font-size: 0.84rem;
+          font-size: 0.8rem;
           font-weight: 700;
           color: #92400e;
+          white-space: nowrap;
         }
         .user-avatar {
-          width: 24px;
-          height: 24px;
+          width: 22px;
+          height: 22px;
           border-radius: 50%;
           background: #f59e0b;
           color: #09090b;
@@ -210,18 +211,19 @@ const Navbar = () => {
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 0.75rem;
+          font-size: 0.72rem;
         }
         .btn-logout {
           color: #ef4444;
-          font-size: 0.84rem;
+          font-size: 0.8rem;
           font-weight: 600;
-          padding: 6px 14px;
+          padding: 5px 12px;
           border-radius: 8px;
           border: 1px solid rgba(239, 68, 68, 0.3);
           background: #fef2f2;
           cursor: pointer;
           transition: all 0.2s ease;
+          white-space: nowrap;
         }
         .btn-logout:hover {
           background: #fee2e2;
@@ -283,27 +285,27 @@ const Navbar = () => {
         }
       `}</style>
 
-      {/* ── Backdrop (mobile only) ── */}
+      {/* ── Backdrop (mobile/tablet only) ── */}
       {isMenuOpen && (
         <div
-          className="mobile-backdrop md:hidden"
+          className="mobile-backdrop lg:hidden"
           onClick={() => setIsMenuOpen(false)}
           aria-hidden="true"
         />
       )}
 
       <nav className="navbar-root" ref={navRef} role="navigation" aria-label="Main navigation">
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 16px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '70px', gap: '12px' }}>
+        <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '60px', gap: '10px' }}>
 
             {/* ── Brand Logo ── */}
             <Link to="/" className="navbar-logo" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', flexShrink: 0 }}
               onClick={() => { setIsMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-              <IftiinLogo size={48} />
+              <IftiinLogo size={38} />
             </Link>
 
             {/* ── Desktop Navigation Links ── */}
-            <div className="hidden md:flex" style={{ alignItems: 'center', gap: '6px' }}>
+            <div className="hidden lg:flex" style={{ alignItems: 'center', gap: '4px' }}>
               <Link to="/"                  className={`nav-link${isActive('/')                  ? ' active' : ''}`}>Home</Link>
               <Link to="/about"             className={`nav-link${isActive('/about')             ? ' active' : ''}`}>About</Link>
               <Link to="/training-programs" className={`nav-link${isActive('/training-programs') ? ' active' : ''}`}>Training Programs</Link>
@@ -312,10 +314,10 @@ const Navbar = () => {
               </Link>
               <Link to="/contact"           className={`nav-link${isActive('/contact')           ? ' active' : ''}`}>Contact</Link>
 
-              <div style={{ width: '1px', height: '24px', background: '#e2e8f0', margin: '0 8px' }} />
+              <div style={{ width: '1px', height: '22px', background: '#e2e8f0', margin: '0 6px' }} />
 
               {user ? (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                   {/* User chip */}
                   <span className="user-chip">
                     <span className="user-avatar">
@@ -333,15 +335,15 @@ const Navbar = () => {
                   <button onClick={handleLogout} className="btn-logout">Logout</button>
                 </div>
               ) : (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Link to="/login" className="btn-navbar-signin">Sign In</Link>
                   <Link to="/student-register" className="btn-navbar-signup">Sign Up</Link>
                 </div>
               )}
             </div>
 
-            {/* ── Mobile: hamburger ── */}
-            <div className="flex md:hidden" style={{ alignItems: 'center', gap: '8px' }}>
+            {/* ── Mobile/Tablet: hamburger ── */}
+            <div className="flex lg:hidden" style={{ alignItems: 'center', gap: '8px' }}>
               <button
                 id="navbar-hamburger"
                 className="hamburger-btn"
@@ -358,7 +360,7 @@ const Navbar = () => {
 
         {/* ── Mobile Drawer ── */}
         {isMenuOpen && (
-          <div id="mobile-menu" className="mobile-drawer md:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+          <div id="mobile-menu" className="mobile-drawer lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
 
               {/* User info (if logged in) */}

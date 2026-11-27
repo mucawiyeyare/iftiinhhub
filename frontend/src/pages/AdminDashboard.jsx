@@ -900,7 +900,7 @@ const AdminDashboard = () => {
       
 
       {/* Mobile Top Bar */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-amber-500 shadow-sm h-14 flex items-center px-4">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-amber-500 shadow-sm h-14 flex items-center px-4">
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="mr-3 p-1.5 rounded-lg border border-slate-200 bg-white"
@@ -916,22 +916,22 @@ const AdminDashboard = () => {
       {/* Mobile Overlay */}
       {isMobileMenuOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-slate-950/60 z-40"
+          className="lg:hidden fixed inset-0 bg-slate-950/60 z-40"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
 
       {/* Professional Sidebar */}
-      <aside className={`w-72 bg-white shadow-xl h-screen fixed left-0 top-0 z-40 flex flex-col transform transition-transform duration-300 ease-in-out border-r border-slate-200 ${
-        isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+      <aside className={`w-64 bg-white shadow-xl h-screen fixed left-0 top-0 z-40 flex flex-col transform transition-transform duration-300 ease-in-out border-r border-slate-200 ${
+        isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
       }`}>
         {/* Brand Header */}
-        <div className="flex-shrink-0 px-6 py-6 border-b-2 border-amber-500 bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 text-slate-950">
+        <div className="flex-shrink-0 px-4 py-4 border-b-2 border-amber-500 bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 text-slate-950">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-2.5">
               <Link
                 to="/"
-                className="flex items-center p-2 text-slate-900 hover:bg-white/30 rounded-xl transition duration-200"
+                className="flex items-center p-1.5 text-slate-900 hover:bg-white/30 rounded-xl transition duration-200"
                 onClick={() => setIsMobileMenuOpen(false)}
                 title="Back to Homepage"
               >
@@ -940,13 +940,13 @@ const AdminDashboard = () => {
                 </svg>
               </Link>
               <div>
-                <h2 className="text-lg font-black tracking-wide text-slate-950">IFTIINHUB ADMIN</h2>
-                <p className="text-[11px] font-bold text-slate-900/80 uppercase tracking-wider">Management Console</p>
+                <h2 className="text-base font-black tracking-wide text-slate-950">IFTIINHUB ADMIN</h2>
+                <p className="text-[10px] font-bold text-slate-900/80 uppercase tracking-wider">Management Console</p>
               </div>
             </div>
             <button
               onClick={() => setIsMobileMenuOpen(false)}
-              className="md:hidden p-1 rounded-lg hover:bg-white/20 text-slate-950 font-bold"
+              className="lg:hidden p-1 rounded-lg hover:bg-white/20 text-slate-950 font-bold"
             >
               <svg className="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -957,7 +957,7 @@ const AdminDashboard = () => {
 
         
         {/* Navigation */}
-        <nav className="flex-1 overflow-y-auto px-4 py-6 scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent">
+        <nav className="flex-1 overflow-y-auto px-3 py-4 scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent">
           <div className="space-y-1">
             {menuItems.map(item => (
               <button
@@ -966,13 +966,13 @@ const AdminDashboard = () => {
                   setActiveTab(item.id);
                   setIsMobileMenuOpen(false);
                 }}
-                className={`w-full flex items-center justify-between px-4 py-3 text-left rounded-xl transition-all duration-200 group ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left rounded-xl transition-all duration-200 group ${
                   activeTab === item.id
                     ? 'bg-amber-500 text-slate-950 font-bold shadow-md shadow-amber-500/20'
                     : 'text-slate-700 hover:bg-amber-50 hover:text-amber-900 font-semibold'
                 }`}
               >
-                <span className="flex items-center space-x-3">
+                <span className="flex items-center space-x-2.5">
                   <span className={`w-5 h-5 ${
                     activeTab === item.id ? 'text-slate-950' : 'text-slate-400 group-hover:text-amber-700'
                   }`}>
@@ -996,8 +996,8 @@ const AdminDashboard = () => {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 md:ml-72 ml-0">
-        <div className="p-4 sm:p-6 pt-16 md:pt-6">
+      <div className="flex-1 min-w-0 lg:ml-64 ml-0 overflow-x-hidden">
+        <div className="p-3 sm:p-5 lg:p-6 pt-16 lg:pt-5 max-w-[1440px] mx-auto">
             {/* Overview Section */}
             {activeTab === 'overview' && stats && (
               <div>
@@ -1083,7 +1083,7 @@ const AdminDashboard = () => {
             {/* Content card */}
             <div className="bg-white rounded-2xl shadow-sm border border-slate-200/80 mb-6">
               {/* Mobile tabs nav */}
-              <div className="border-b border-slate-200 md:hidden">
+              <div className="border-b border-slate-200 lg:hidden">
                 <nav className="-mb-px flex space-x-4 px-4 overflow-x-auto">
                   {menuItems.map(item => (
                     <button
@@ -1099,7 +1099,7 @@ const AdminDashboard = () => {
                 </nav>
               </div>
 
-              <div className="p-6">
+              <div className="p-4 sm:p-5">
             {activeTab === 'messages' && (
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -2421,13 +2421,13 @@ const AdminDashboard = () => {
                     <table className="min-w-full divide-y divide-slate-200">
                       <thead className="bg-slate-50 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">
                         <tr>
-                          <th className="px-6 py-3.5">Certificate ID</th>
-                          <th className="px-6 py-3.5">Student Name</th>
-                          <th className="px-6 py-3.5">Course / Program</th>
-                          <th className="px-6 py-3.5">Issue Date</th>
-                          <th className="px-6 py-3.5">Grade</th>
-                          <th className="px-6 py-3.5">Status</th>
-                          <th className="px-6 py-3.5 text-right">Actions</th>
+                          <th className="px-4 py-3">Certificate ID</th>
+                          <th className="px-4 py-3">Student Name</th>
+                          <th className="px-4 py-3">Course / Program</th>
+                          <th className="px-4 py-3">Issue Date</th>
+                          <th className="px-4 py-3">Grade</th>
+                          <th className="px-4 py-3">Status</th>
+                          <th className="px-4 py-3 text-right">Actions</th>
                         </tr>
                       </thead>
                       <tbody className="bg-white divide-y divide-slate-100 text-sm">
@@ -2467,9 +2467,9 @@ const AdminDashboard = () => {
                             })
                             .map((cert) => (
                               <tr key={cert._id} className="hover:bg-slate-50 transition">
-                                <td className="px-6 py-4 whitespace-nowrap">
-                                  <div className="flex items-center gap-2">
-                                    <span className="font-mono font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-lg border border-amber-200 text-xs">
+                                <td className="px-4 py-3 whitespace-nowrap">
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="font-mono font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200 text-xs">
                                       {cert.certificateId}
                                     </span>
                                     <button
@@ -2487,31 +2487,31 @@ const AdminDashboard = () => {
                                     </button>
                                   </div>
                                 </td>
-                                <td className="px-6 py-4 whitespace-nowrap">
+                                <td className="px-4 py-3 whitespace-nowrap">
                                   <div className="font-bold text-slate-900">{cert.studentName}</div>
                                   {cert.studentEmail && (
                                     <div className="text-xs text-slate-400">{cert.studentEmail}</div>
                                   )}
                                 </td>
-                                <td className="px-6 py-4">
+                                <td className="px-4 py-3">
                                   <div className="font-medium text-slate-800 line-clamp-1">{cert.courseTitle}</div>
                                 </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-xs text-slate-500">
+                                <td className="px-4 py-3 whitespace-nowrap text-xs text-slate-500">
                                   {new Date(cert.issueDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
                                 </td>
-                                <td className="px-6 py-4 whitespace-nowrap">
+                                <td className="px-4 py-3 whitespace-nowrap">
                                   <span className="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
                                     {cert.grade || 'Passed'}
                                   </span>
                                 </td>
-                                <td className="px-6 py-4 whitespace-nowrap">
+                                <td className="px-4 py-3 whitespace-nowrap">
                                   <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
                                     cert.status === 'valid' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-red-100 text-red-800 border border-red-200'
                                   }`}>
                                     {cert.status === 'valid' ? 'Verified' : 'Revoked'}
                                   </span>
                                 </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-right text-xs font-medium space-x-3">
+                                <td className="px-4 py-3 whitespace-nowrap text-right text-xs font-medium space-x-2.5">
                                   <Link
                                     to={`/verify-certificate?id=${encodeURIComponent(cert.certificateId)}`}
                                     target="_blank"
@@ -2995,8 +2995,8 @@ const AdminDashboard = () => {
   
       {/* Edit User Modal */}
       {isEditModalOpen && (
-        <div className="fixed inset-0 bg-purple-950 bg-opacity-60 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md">
+        <div className="fixed inset-0 bg-purple-950/60 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
             <div className="px-6 py-4 border-b border-gray-200">
               <h3 className="text-lg font-medium text-gray-900">Edit User</h3>
             </div>

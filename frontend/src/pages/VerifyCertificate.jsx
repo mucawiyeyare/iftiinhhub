@@ -82,10 +82,10 @@ const VerifyCertificate = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 py-12 px-4 sm:px-6 lg:px-8 selection:bg-amber-500 selection:text-black">
+    <div className="min-h-screen bg-white text-slate-800 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 selection:bg-amber-500 selection:text-black">
       <PageTitle title="Verify Certificate - IftiinHub" />
 
-      {/* Print Stylesheet for Exact Dark-Gold Certificate PDF Output */}
+      {/* Print Stylesheet for Exact Certificate PDF Output */}
       <style>{`
         @media print {
           @page {
@@ -93,7 +93,7 @@ const VerifyCertificate = () => {
             margin: 0;
           }
           html, body {
-            background: #0A0E1A !important;
+            background: #ffffff !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
             margin: 0 !important;
@@ -110,7 +110,10 @@ const VerifyCertificate = () => {
             border: none !important;
             box-shadow: none !important;
             margin: 0 !important;
-            padding: 3rem !important;
+            padding: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
             page-break-inside: avoid !important;
             page-break-after: avoid !important;
             -webkit-print-color-adjust: exact !important;
@@ -121,26 +124,26 @@ const VerifyCertificate = () => {
 
       <div className="max-w-4xl mx-auto">
         {/* Top Header */}
-        <div className="text-center mb-10 no-print">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
+        <div className="text-center mb-6 no-print">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
             Official Credential Verification Portal
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Verify IftiinHub Certificates
           </h1>
-          <p className="mt-3 text-slate-600 text-base max-w-2xl mx-auto">
+          <p className="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
             Instantly authenticate official graduation certificates and training
             credentials issued by IftiinHub Academy.
           </p>
         </div>
 
         {/* ── Search Box Container ── */}
-        <div className="bg-white border-2 border-slate-200 rounded-2xl p-6 sm:p-8 shadow-lg shadow-slate-100 mb-10 no-print">
-          <h2 className="text-xl font-bold text-slate-900 mb-1.5 flex items-center gap-2">
+        <div className="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-6 shadow-md shadow-slate-100 mb-6 no-print">
+          <h2 className="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
             Enter certificate ID
           </h2>
-          <p className="text-sm text-slate-500 mb-6">
+          <p className="text-xs sm:text-sm text-slate-500 mb-4">
             The ID is case-insensitive and may include letters, numbers, and
             hyphens.
           </p>
@@ -270,9 +273,9 @@ const VerifyCertificate = () => {
 
         {/* ── VERIFIED RESULT DISPLAY ── */}
         {searched && !loading && result && (
-          <div className="space-y-6 animate-fadeIn">
+          <div className="space-y-4 animate-fadeIn">
             {/* Top Verification Status Badge & Actions Bar */}
-            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm no-print">
+            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm no-print">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-xl flex-shrink-0 shadow-sm">
                   ✓
@@ -404,7 +407,7 @@ const VerifyCertificate = () => {
             </div>
 
             {/* ── COURSE & SKILLS SUMMARY CARD (Matching Second Certificate in Image 1 & 3) ── */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 no-print text-slate-800 mt-6">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 no-print text-slate-800 mt-5">
               <div className="border-b border-slate-100 pb-4 mb-5">
                 <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-1">
                   Course completed by

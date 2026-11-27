@@ -201,7 +201,7 @@ const StudentDashboard = () => {
       <PageTitle title="Student Dashboard - IftiinHub" />
 
       {/* Mobile Top Bar */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-amber-500 shadow-sm h-14 flex items-center px-4">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-amber-500 shadow-sm h-14 flex items-center px-4">
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="mr-3 p-1.5 rounded-lg border border-slate-200 bg-white text-slate-700"
@@ -228,26 +228,26 @@ const StudentDashboard = () => {
       {/* Mobile Overlay */}
       {isMobileMenuOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40"
+          className="lg:hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
 
       {/* Brand Sidebar */}
       <aside
-        className={`w-72 bg-white shadow-xl min-h-screen fixed left-0 top-0 z-40 overflow-y-auto transform transition-transform duration-300 ease-in-out border-r border-slate-200 ${
+        className={`w-64 bg-white shadow-xl h-screen fixed left-0 top-0 z-40 overflow-y-auto transform transition-transform duration-300 ease-in-out border-r border-slate-200 ${
           isMobileMenuOpen
             ? "translate-x-0"
-            : "-translate-x-full md:translate-x-0"
+            : "-translate-x-full lg:translate-x-0"
         }`}
       >
         {/* Brand Header */}
-        <div className="px-6 py-6 border-b-2 border-amber-500 bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 text-slate-950">
+        <div className="px-4 py-4 border-b-2 border-amber-500 bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 text-slate-950">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-2.5">
               <Link
                 to="/"
-                className="flex items-center p-2 text-slate-900 hover:bg-white/30 rounded-xl transition duration-200"
+                className="flex items-center p-1.5 text-slate-900 hover:bg-white/30 rounded-xl transition duration-200"
                 onClick={() => setIsMobileMenuOpen(false)}
                 title="Back to Homepage"
               >
@@ -266,10 +266,10 @@ const StudentDashboard = () => {
                 </svg>
               </Link>
               <div>
-                <h2 className="text-lg font-black tracking-wide text-slate-950">
+                <h2 className="text-base font-black tracking-wide text-slate-950">
                   STUDENT HUB
                 </h2>
-                <p className="text-[11px] font-bold text-slate-900/80 uppercase tracking-wider">
+                <p className="text-[10px] font-bold text-slate-900/80 uppercase tracking-wider">
                   IftiinHub Academy
                 </p>
               </div>
@@ -278,8 +278,8 @@ const StudentDashboard = () => {
         </div>
 
         {/* Navigation */}
-        <nav className="px-4 py-6">
-          <div className="space-y-1.5">
+        <nav className="px-3 py-4">
+          <div className="space-y-1">
             {menuItems.map((item) => (
               <button
                 key={item.id}
@@ -291,7 +291,7 @@ const StudentDashboard = () => {
                         setIsMobileMenuOpen(false);
                       }
                 }
-                className={`w-full flex items-center justify-between px-4 py-3 text-left rounded-xl transition-all duration-200 group ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left rounded-xl transition-all duration-200 group ${
                   activeTab === item.id && item.id !== "profile"
                     ? "bg-amber-500 text-slate-950 font-bold shadow-md shadow-amber-500/20"
                     : "text-slate-700 hover:bg-amber-50 hover:text-amber-900 font-semibold"
@@ -365,17 +365,17 @@ const StudentDashboard = () => {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 ml-0 md:ml-72 min-h-screen overflow-x-hidden">
+      <main className="flex-1 min-w-0 ml-0 lg:ml-64 min-h-screen overflow-x-hidden">
         {/* Top Header */}
-        <header className="bg-white border-b border-slate-200 px-8 py-4 sticky top-0 z-30 justify-between items-center hidden md:flex shadow-xs">
-          <h2 className="text-xl font-bold text-slate-900 tracking-tight">
+        <header className="bg-white border-b border-slate-200 px-6 py-3 sticky top-0 z-30 justify-between items-center hidden lg:flex shadow-xs">
+          <h2 className="text-lg font-bold text-slate-900 tracking-tight">
             {activeTab === "overview" && "Dashboard Overview"}
             {activeTab === "courses" && "My Courses"}
             {activeTab === "certificates" && "My Certificates & Credentials"}
             {activeTab === "activity" && "Recent Activity"}
           </h2>
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-amber-100 border border-amber-300 rounded-full flex items-center justify-center text-amber-900 font-black text-base shadow-sm">
+            <div className="w-9 h-9 bg-amber-100 border border-amber-300 rounded-full flex items-center justify-center text-amber-900 font-black text-sm shadow-sm">
               {user?.name ? user.name.charAt(0).toUpperCase() : "S"}
             </div>
             <div>
@@ -389,22 +389,22 @@ const StudentDashboard = () => {
           </div>
         </header>
 
-        <div className="p-4 sm:p-6 lg:p-8 pt-16 md:pt-8 max-w-7xl mx-auto">
+        <div className="p-4 sm:p-5 lg:p-6 pt-16 lg:pt-6 max-w-6xl mx-auto">
           {/* ═══════════════════════════════════════════
              OVERVIEW TAB
           ═══════════════════════════════════════════ */}
           {activeTab === "overview" && (
-            <div className="space-y-8 animate-fadeIn">
+            <div className="space-y-6 animate-fadeIn">
               {/* Welcome Banner */}
-              <div className="bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 rounded-3xl shadow-xl p-8 sm:p-10 text-slate-950 relative overflow-hidden">
+              <div className="bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 rounded-2xl shadow-lg p-6 sm:p-7 text-slate-950 relative overflow-hidden">
                 <div className="relative z-10">
-                  <span className="inline-block px-3 py-1 rounded-full bg-black/10 text-slate-950 text-xs font-bold uppercase tracking-wider mb-3">
+                  <span className="inline-block px-3 py-1 rounded-full bg-black/10 text-slate-950 text-xs font-bold uppercase tracking-wider mb-2">
                     Student Learning Portal
                   </span>
-                  <h1 className="text-3xl sm:text-4xl font-black mb-2">
+                  <h1 className="text-2xl sm:text-3xl font-black mb-1.5">
                     Welcome back, {user?.name?.split(" ")[0]}! 👋
                   </h1>
-                  <p className="text-slate-950/80 text-base sm:text-lg max-w-2xl font-medium">
+                  <p className="text-slate-950/80 text-sm sm:text-base max-w-2xl font-medium">
                     You're enrolled in {enrollments.length}{" "}
                     {enrollments.length === 1 ? "course" : "courses"} and have
                     earned {certificates.length} verified{" "}
@@ -1099,10 +1099,10 @@ const StudentDashboard = () => {
 
               {/* ── LUXURY CERTIFICATE PREVIEW & PRINT MODAL ── */}
               {previewCert && (
-                <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn">
-                  <div className="bg-[#0A0E1A] border-2 border-amber-500 rounded-3xl p-4 sm:p-6 max-w-5xl w-full text-white shadow-2xl relative">
+                <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start sm:items-center justify-center p-2 sm:p-4 overflow-y-auto animate-fadeIn">
+                  <div className="bg-[#0A0E1A] border-2 border-amber-500 rounded-2xl sm:rounded-3xl p-3 sm:p-5 max-w-4xl w-full text-white shadow-2xl relative my-auto max-h-[96dvh] overflow-y-auto">
                     {/* Top Action Bar */}
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-800 no-print">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 pb-3 mb-3 border-b border-slate-800 no-print">
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
                         <h4 className="font-bold text-sm sm:text-base text-amber-300">

@@ -8,23 +8,23 @@ const About = () => {
       <PageTitle title="About Us - IFTIINHUB" />
 
       {/* ── Hero Banner ── */}
-      <section className="relative overflow-hidden py-14 sm:py-20 bg-gradient-to-b from-amber-500/10 via-white to-white border-b border-slate-200">
+      <section className="relative overflow-hidden py-10 sm:py-14 bg-gradient-to-b from-amber-500/10 via-white to-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-xs sm:text-sm font-bold uppercase tracking-wider mb-4 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3 shadow-sm">
             💡 About IftiinHub
           </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight max-w-4xl mx-auto leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight max-w-4xl mx-auto leading-tight">
             Illuminating Minds, <span className="text-amber-500">Engineering Systems</span>
           </h1>
-          <p className="mt-6 text-base sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
             IftiinHub was founded with a unified mission: to bridge the digital skills gap through live interactive Zoom tech education and to engineer reliable ICT management systems for institutions.
           </p>
         </div>
       </section>
 
       {/* ── Our Mission & Vision ── */}
-      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
           <div>
             <span className="badge-brand-gold mb-3">Who We Are</span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mb-6">

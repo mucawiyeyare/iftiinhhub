@@ -5,8 +5,8 @@ import logoImg from '../assets/logo-transparent.png';
 const Footer = () => {
   return (
     <footer className="bg-slate-50 text-slate-700 border-t-2 border-amber-500">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
 
           {/* Column 1: Brand Info */}
           <div className="col-span-1 md:col-span-2">
@@ -99,7 +99,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <div>
             &copy; {new Date().getFullYear()} IftiinHub. All rights reserved. Live interactive online education &amp; software engineering.
           </div>

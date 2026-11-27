@@ -56,7 +56,7 @@ const AdminLayout = ({ children, activeTab = null }) => {
   return (
     <div className="min-h-screen bg-gray-100 flex">
       {/* Mobile Menu Button */}
-      <div className="md:hidden fixed top-4 left-4 z-50">
+      <div className="lg:hidden fixed top-4 left-4 z-50">
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="bg-white p-2 rounded-lg shadow-lg border border-gray-200"
@@ -70,17 +70,17 @@ const AdminLayout = ({ children, activeTab = null }) => {
       {/* Mobile Overlay */}
       {isMobileMenuOpen && (
         <div 
-          className="md:hidden fixed inset-0 bg-black bg-opacity-50 z-40"
+          className="lg:hidden fixed inset-0 bg-black/50 z-40"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
 
       {/* Professional Sidebar */}
-      <aside className={`w-72 bg-white shadow-lg min-h-screen fixed left-0 top-0 z-40 transform transition-transform duration-300 ease-in-out ${
-        isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+      <aside className={`w-64 bg-white shadow-lg h-screen overflow-y-auto fixed left-0 top-0 z-40 transform transition-transform duration-300 ease-in-out ${
+        isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
       }`}>
         {/* Brand Header */}
-        <div className="px-6 py-8 border-b border-purple-500 bg-purple-500">
+        <div className="px-5 py-5 border-b border-purple-500 bg-purple-500">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <Link
@@ -92,11 +92,11 @@ const AdminLayout = ({ children, activeTab = null }) => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
               </Link>
-              <h2 className="text-xl font-bold text-white tracking-wide">CODEHUB ADMIN</h2>
+              <h2 className="text-lg font-bold text-white tracking-wide">IFTIINHUB ADMIN</h2>
             </div>
             <button
               onClick={() => setIsMobileMenuOpen(false)}
-              className="md:hidden p-1 rounded-lg hover:bg-gray-100"
+              className="lg:hidden p-1 rounded-lg hover:bg-gray-100"
             >
               <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -106,7 +106,7 @@ const AdminLayout = ({ children, activeTab = null }) => {
         </div>
 
         {/* Navigation */}
-        <nav className="px-4 py-6">
+        <nav className="px-3 py-4">
           <div className="space-y-1">
             {menuItems.map(item => (
               <Link
@@ -115,7 +115,7 @@ const AdminLayout = ({ children, activeTab = null }) => {
                     item.id === 'register' ? '/register' :
                     `/admin-dashboard#${item.id}`}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`w-full flex items-center justify-between px-4 py-3 text-left rounded-lg transition-all duration-200 group ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left rounded-lg transition-all duration-200 group ${
                   activeTab === item.id
                     ? 'bg-purple-600 text-white shadow-md'
                     : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
@@ -127,7 +127,7 @@ const AdminLayout = ({ children, activeTab = null }) => {
                   }`}>
                     {item.icon}
                   </span>
-                  <span className="font-medium">{item.label}</span>
+                  <span className="font-medium text-sm">{item.label}</span>
                 </span>
               </Link>
             ))}
@@ -136,7 +136,7 @@ const AdminLayout = ({ children, activeTab = null }) => {
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 md:ml-72">
+      <div className="flex-1 min-w-0 lg:ml-64 overflow-x-hidden">
         {children}
       </div>
     </div>

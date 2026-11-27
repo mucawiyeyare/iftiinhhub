@@ -40,22 +40,22 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white py-12 flex flex-col justify-center px-4 sm:px-6">
+    <div className="min-h-[calc(100vh-4rem)] bg-white py-8 flex flex-col justify-center px-4 sm:px-6">
       <PageTitle title="Login - IFTIINHUB" />
-      <div className="relative py-3 w-full sm:max-w-xl sm:mx-auto">
-        <div className="relative px-6 py-10 bg-white shadow-xl rounded-3xl sm:p-14 border border-slate-200">
+      <div className="relative py-2 w-full sm:max-w-md sm:mx-auto">
+        <div className="relative px-6 py-8 bg-white shadow-xl rounded-2xl sm:p-9 border border-slate-200">
           <div className="max-w-md mx-auto">
-            <div className="flex justify-center mb-6">
-              <img src={logoImage} className="h-16 w-auto object-contain" alt="IftiinHub Logo" />
+            <div className="flex justify-center mb-4">
+              <img src={logoImage} className="h-12 w-auto object-contain" alt="IftiinHub Logo" />
             </div>
             <div>
-              <div className="py-2 text-base leading-6 space-y-4 text-slate-700 sm:text-lg sm:leading-7">
-                <div className="text-center mb-8">
-                  <h1 className="text-3xl font-black text-slate-950 tracking-tight">Welcome Back!</h1>
-                  <p className="text-slate-500 text-sm mt-2">Sign in to continue to IftiinHub</p>
+              <div className="py-1 text-sm leading-6 space-y-4 text-slate-700">
+                <div className="text-center mb-6">
+                  <h1 className="text-2xl font-black text-slate-950 tracking-tight">Welcome Back!</h1>
+                  <p className="text-slate-500 text-xs sm:text-sm mt-1">Sign in to continue to IftiinHub</p>
                 </div>
                 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
                     <label 
                       htmlFor="email" 

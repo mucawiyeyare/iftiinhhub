@@ -52,11 +52,12 @@ const IftiinCertificate = ({ certificate, isPrintMode = false }) => {
   return (
     <div
       id={`certificate-${certificateId}`}
-      className={`relative w-full max-w-4xl mx-auto aspect-[1.414/1] bg-white text-slate-900 rounded-md sm:rounded-2xl shadow-2xl overflow-hidden selection:bg-amber-200 selection:text-black transition-all duration-200 ${
+      className={`relative w-full mx-auto aspect-[1.414/1] bg-white text-slate-900 rounded-md sm:rounded-2xl shadow-2xl overflow-hidden selection:bg-amber-200 selection:text-black transition-all duration-200 ${
         isPrintMode ? "print-certificate-page" : ""
       }`}
       style={{
         containerType: "inline-size",
+        maxWidth: "min(100%, 840px, calc((100dvh - 110px) * 1.414))",
         boxShadow:
           "0 20px 45px -12px rgba(15, 23, 42, 0.25), 0 0 30px rgba(212, 175, 55, 0.18)",
       }}
