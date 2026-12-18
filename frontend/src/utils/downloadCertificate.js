@@ -19,6 +19,29 @@ const waitForElement = (id, maxAttempts = 15, delay = 100) => {
   });
 };
 
+const CERT_W = 1123;
+const CERT_H = 794;
+
+/**
+ * Render a clone of the certificate at a fixed desktop size, offscreen, so the
+ * exported PDF/PNG is identical on phones and desktops (no cropped/hidden data).
+ */
+const captureFixedSize = async (element, options) => {
+  const wrapper = document.createElement("div");
+  wrapper.style.cssText = `position:fixed;left:-99999px;top:0;width:${CERT_W}px;height:${CERT_H}px;overflow:hidden;pointer-events:none;`;
+  const clone = element.cloneNode(true);
+  clone.removeAttribute("id");
+  clone.style.cssText += `;width:${CERT_W}px;max-width:none;height:${CERT_H}px;aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none;`;
+  wrapper.appendChild(clone);
+  document.body.appendChild(wrapper);
+  try {
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return await toPng(clone, { ...options, width: CERT_W, height: CERT_H, canvasWidth: CERT_W * 2, canvasHeight: CERT_H * 2 });
+  } finally {
+    document.body.removeChild(wrapper);
+  }
+};
+
 export const downloadCertificateAsPDF = async (
   certificateId,
   studentName = "Student",
@@ -39,9 +62,8 @@ export const downloadCertificateAsPDF = async (
   const toastId = toast.loading("Generating PDF certificate...");
 
   try {
-    const dataUrl = await toPng(element, {
+    const dataUrl = await captureFixedSize(element, {
       quality: 0.95,
-      pixelRatio: 2,
       cacheBust: false,
       backgroundColor: "#ffffff",
       skipFonts: true,
@@ -91,9 +113,8 @@ export const downloadCertificateAsImage = async (
   const toastId = toast.loading("Generating PNG image...");
 
   try {
-    const dataUrl = await toPng(element, {
+    const dataUrl = await captureFixedSize(element, {
       quality: 0.95,
-      pixelRatio: 2,
       cacheBust: false,
       backgroundColor: "#ffffff",
       skipFonts: true,
